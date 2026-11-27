@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Green Frames | Quote Desk</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div><p class="eyebrow">GREEN FRAMES NURSERY · INTERNAL TOOL</p><h1>Quotation Desk</h1><p>Create a clear plant quotation and share it with the customer on WhatsApp.</p></div><div class="private">RAVI'S WORKSPACE<br><small>Local prototype · add login before publishing</small></div></header><button id="billDock" class="bill-dock" type="button" aria-label="Open bill generator" title="Bill generator"><span class="dock-icon">▤</span><span>Bill</span></button>
+<aside id="billPanel" class="bill-panel" aria-hidden="true">
+ <div class="bill-panel-head"><div><p class="eyebrow">SEPARATE BILL TOOL</p><h2>Generate customer bill</h2></div><button id="closeBillPanel" class="panel-close" type="button" aria-label="Close">×</button></div>
+ <p class="hint">These settings apply only to the bill. Your quotation and WhatsApp quotation remain unchanged.</p>
+ <div class="fields bill-fields">
+ <label>Nursery / Seller name<input id="sellerName" value="GREEN FRAMES NURSERY"></label>
+ <label>Seller address<input id="sellerAddress" value="Kadiyam, East Godavari District, Andhra Pradesh, India"></label>
+ <label>Seller phone<input id="sellerPhone" value="+91 95333 25551"></label>
+ <label>Seller email<input id="sellerEmail" value="greenframesnursery@gmail.com"></label>
+ <label>GSTIN (optional)<input id="gstin" placeholder="Enter GSTIN if applicable"></label>
+ <label>Discount amount (₹)<input id="discount" type="number" min="0" step="0.01" value="0"></label>
+ <label>Received amount (₹)<input id="received" type="number" min="0" step="0.01" value="0"></label>
+ <label>Authorized signatory name<input id="signatory" value="Ravi Kumar"></label>
+ <label>Bill terms<input id="billTerms" placeholder="Payment / delivery terms"></label>
+ </div>
+ <p class="hint">Discount is deducted from the bill total only. HSN/SAC can be entered per item. GST is not calculated.</p>
+ <div class="bill-panel-actions"><button id="bill" type="button">Generate Bill PDF</button></div>
+</aside>
+<main><section class="customer"><h2>Customer details</h2><div class="fields"><label>Customer name<input id="name" placeholder="Customer name"></label><label>WhatsApp number<input id="phone" placeholder="91XXXXXXXXXX"></label><label>Location<input id="location" placeholder="Town / delivery location"></label><label>Quotation date<input id="date" type="date"></label><label>Invoice / Quote No.<input id="invoiceNo" type="text" placeholder="GF-001"></label></div></section>
+<section><div class="section-head"><div><h2>Add plants to quotation</h2><p>Use the same category-wise list as the customer website.</p></div><input id="search" placeholder="Search plant names..."></div><div id="catalogue"></div></section>
+<section class="custom"><h2>Additional customer requirement</h2><p>Use this when the customer asks for a plant not in the catalogue.</p><div class="custom-fields"><input id="extraName" placeholder="Plant name"><input id="extraBag" placeholder="Bag size (e.g. 7×8)"><input id="extraQty" type="number" min="1" value="1" placeholder="Qty"><input id="extraPrice" type="number" min="0" step="0.01" placeholder="Unit price (₹)"><button id="addExtra">Add custom item</button></div></section>
+
+<section class="quote"><div class="section-head"><div><h2>Quotation table</h2><p>Enter or adjust unit prices. Amounts calculate automatically.</p></div><button id="clear" class="light">Clear quotation</button></div><div class="table-wrap"><table><thead><tr><th>S.No.</th><th>Plant name</th><th>Bag size</th><th>HSN / SAC</th><th>Quantity</th><th>Unit price (₹)</th><th>Amount (₹)</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">No plants added yet.</td></tr></tbody><tfoot><tr><td colspan="4">Grand Total</td><td id="total">₹0.00</td><td></td></tr></tfoot></table></div><label class="notes">Quotation notes<textarea id="notes" rows="2" placeholder="Validity, delivery, transport or other terms..."></textarea></label><div class="actions"><button id="print">Print Quotation PDF</button><button id="excel">Download Excel</button><button id="whatsapp">Share quotation on WhatsApp</button></div><p class="hint">Download the quotation as PDF or Excel first. WhatsApp cannot attach files automatically; attach the downloaded file in the chat before sending.</p></section><section id="invoicePrint" class="invoice-print" aria-hidden="true"></section></main><footer>Green Frames Nursery · Framing Your World in Green · Kadiyam, East Godavari</footer><script src="catalogue.js"></script><script src="app.js"></script></body></html>
